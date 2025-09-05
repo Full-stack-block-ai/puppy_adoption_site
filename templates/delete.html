@@ -1,0 +1,21 @@
+{#
+This template is for the 'puppy adopted' form.
+It extends the 'base.html' template to maintain a consistent look across the site.
+The user enters a puppy's ID to remove it from the database.
+#}
+
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Did a puppy get adopted</h1>
+            <p>If so: Fill out the form with their ID to remove the puppy from the list.</p>
+        </div>
+        <form method='POST'>
+            {{form.hidden_tag()}}
+            {{form.id.label}}{{form.id}}
+            {{form.submit()}}
+        </form>
+    </div>
+{% endblock content %}
